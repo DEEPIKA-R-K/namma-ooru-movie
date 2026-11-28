@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b12">
+  <title>Namba Ooru Movie — Tamil Cinema</title>
+  <style>
+    :root{--bg:#090b12;--panel:#141824;--muted:#a4a9b8;--text:#f7f7fb;--accent:#f5b51b;--line:#252b3a}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+    button,input{font:inherit} button{cursor:pointer}
+    .topbar{height:72px;display:flex;align-items:center;gap:28px;padding:0 5%;position:sticky;top:0;z-index:10;background:rgba(9,11,18,.94);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff0d}
+    .logo{font-size:25px;font-weight:900;letter-spacing:-1px;color:var(--accent);white-space:nowrap}.logo span{color:#fff}
+    nav{display:flex;gap:20px;align-items:center}nav a{color:#c9cbd3;text-decoration:none;font-size:14px}nav a:hover{color:var(--accent)}
+    .search{margin-left:auto;position:relative;width:min(290px,35vw)}.search input{width:100%;background:#171c29;border:1px solid #303749;color:#fff;padding:11px 14px 11px 38px;border-radius:24px;outline:none}.search input:focus{border-color:var(--accent)}.search:before{content:"⌕";position:absolute;left:14px;top:5px;font-size:25px;color:#aeb4c2}
+    .hero{min-height:470px;padding:90px 7% 60px;display:flex;align-items:center;position:relative;overflow:hidden;background:linear-gradient(90deg,#090b12 0%,rgba(9,11,18,.93) 36%,rgba(9,11,18,.25) 100%),linear-gradient(0deg,#090b12 0%,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1800&q=85') center/cover}
+    .hero-content{max-width:600px;position:relative}.eyebrow{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,6vw,70px);line-height:.98;margin:17px 0}.hero p{color:#d0d2da;line-height:1.7;max-width:510px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{border:0;border-radius:7px;padding:12px 19px;font-weight:700}.btn-primary{background:var(--accent);color:#151515}.btn-secondary{background:#ffffff20;color:white;border:1px solid #ffffff40}.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+    main{padding:8px 5% 60px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:35px 0 17px}.section-head h2{font-size:22px;margin:0}.section-head small{color:var(--muted)}
+    .chips{display:flex;gap:9px;overflow-x:auto;padding:2px 0 8px}.chip{background:#171c29;color:#d6d8df;border:1px solid #303749;padding:9px 16px;border-radius:22px;white-space:nowrap}.chip.active,.chip:hover{background:var(--accent);border-color:var(--accent);color:#151515}
+    .movie-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:19px}.movie-card{min-width:0;cursor:pointer}.poster{height:260px;border-radius:11px;overflow:hidden;position:relative;display:flex;align-items:flex-end;padding:15px;background:var(--poster,linear-gradient(135deg,#30364a,#111));box-shadow:0 8px 24px #0005;transition:.22s}.movie-card:hover .poster{transform:translateY(-5px);box-shadow:0 14px 30px #0008}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#05060beF 0%,transparent 75%)}.poster-art{position:absolute;inset:0;display:grid;place-items:center;font-size:70px;opacity:.78;text-shadow:0 5px 20px #0008}.poster-copy{position:relative;z-index:1}.poster-copy b{font-size:20px;display:block;text-shadow:0 2px 6px #000}.poster-copy span{font-size:11px;color:#e0e1e8;letter-spacing:1.5px;text-transform:uppercase}.movie-info{display:flex;justify-content:space-between;gap:8px;padding:10px 2px}.movie-info strong{font-size:14px}.movie-info span{font-size:12px;color:var(--muted);white-space:nowrap}.empty{color:var(--muted);padding:28px 0}
+    footer{border-top:1px solid var(--line);padding:25px 5%;color:var(--muted);font-size:13px;line-height:1.7}
+    .modal{display:none;position:fixed;inset:0;background:#000c;z-index:30;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{width:min(850px,100%);max-height:90vh;overflow:auto;background:#141824;border:1px solid #303749;border-radius:14px;padding:22px;position:relative}.close{position:absolute;right:16px;top:12px;background:#ffffff18;border:0;color:#fff;border-radius:50%;width:36px;height:36px;font-size:22px}.modal-box h2{margin:4px 45px 8px 0}.modal-box p{color:#c0c4d0;line-height:1.6}.video-wrap{background:#000;border-radius:10px;overflow:hidden;margin:16px 0;aspect-ratio:16/9}.video-wrap video{width:100%;height:100%;display:block;background:#000}.modal-actions{display:flex;gap:10px;flex-wrap:wrap}.note{font-size:12px;color:#9097a8}
+    @media(max-width:1050px){.movie-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:235px}}
+    @media(max-width:760px){.topbar{height:auto;min-height:65px;padding:13px 4%;gap:13px;flex-wrap:wrap}.logo{font-size:22px}nav{order:3;width:100%;overflow:auto;padding:5px 0}nav a{white-space:nowrap}.search{width:auto;flex:1}.hero{min-height:420px;padding:65px 6%}.movie-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.poster{height:205px;padding:10px}.poster-art{font-size:52px}.poster-copy b{font-size:16px}.movie-info{display:block}.movie-info span{display:block;margin-top:4px}}
+    @media(max-width:480px){.movie-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.poster{height:230px}.hero h1{font-size:43px}.section-head h2{font-size:19px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">NAMBA <span>OORU MOVIE</span></div>
+    <nav>
+      <a href="#home">Home</a><a href="#movies">Movies</a><a href="#categories">Categories</a><a href="#about">About</a>
+    </nav>
+    <div class="search"><input id="searchInput" type="search" placeholder="Search movies..." aria-label="Search movies"></div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">Your Tamil cinema destination</div>
+      <h1>Stories that<br>stay with you.</h1>
+      <p>Explore Tamil cinema, discover your next favourite film and watch movie previews — all in one place.</p>
+      <div class="actions">
+        <button class="btn btn-primary" id="exploreBtn">Explore movies ▶</button>
+        <button class="btn btn-secondary" id="featuredTrailerBtn">▶ Watch preview</button>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="categories">
+      <div class="section-head"><h2>Browse by language</h2><small>Choose a category</small></div>
+      <div class="chips" id="categoryChips">
+        <button class="chip active" data-category="All">All</button>
+        <button class="chip" data-category="Tamil">Tamil</button>
+        <button class="chip" data-category="Telugu">Telugu</button>
+        <button class="chip" data-category="Malayalam">Malayalam</button>
+        <button class="chip" data-category="Hindi">Hindi</button>
+      </div>
+    </section>
+    <section id="movies">
+      <div class="section-head"><h2 id="sectionTitle">Popular movies</h2><small id="resultCount"></small></div>
+      <div class="movie-grid" id="movieGrid"></div>
+      <div class="empty" id="emptyState" hidden>No movies found. Try another search.</div>
+    </section>
+  </main>
+
+  <footer id="about">
+    <strong style="color:#f5b51b">NAMBA OORU MOVIE</strong> — A demo movie discovery website.
+    <br>Movie information and artwork in this starter project are sample content. Add only trailers and films you own or are licensed to stream.
+  </footer>
+
+  <div class="modal" id="movieModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <div class="eyebrow" id="modalCategory">Tamil cinema</div>
+      <h2 id="modalTitle">Movie title</h2>
+      <p id="modalDescription"></p>
+      <div class="video-wrap">
+        <video id="videoPlayer" controls playsinline preload="metadata">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+          Your browser does not support HTML video.
+        </video>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="youtubeBtn">Find official trailer on YouTube ↗</button>
+        <button class="btn btn-secondary" id="playDemoBtn">Play demo video</button>
+      </div>
+      <p class="note">The built-in player currently uses a public sample video. To stream a movie, replace its video URL with a file or stream you have permission to use.</p>
+    </div>
+  </div>
+
+  <script>
+    // Edit this list to add your own movies. Keep video URLs to content you are allowed to stream.
+    const movies = [
+      {title:"Vikram",year:2022,language:"Tamil",genre:"Action",emoji:"🕶️",colors:["#26374b","#10131e"],description:"A gripping action thriller with undercover operations, secrets and high-stakes confrontations."},
+      {title:"Ponniyin Selvan",year:2022,language:"Tamil",genre:"Historical",emoji:"👑",colors:["#8d5b28","#24172a"],description:"A grand historical drama inspired by the Chola dynasty and a world of political intrigue."},
+      {title:"Jailer",year:2023,language:"Tamil",genre:"Action",emoji:"⚔️",colors:["#6e3727","#15151d"],description:"A retired jailer is pulled into a dangerous conflict involving his family and a criminal network."},
+      {title:"Leo",year:2023,language:"Tamil",genre:"Thriller",emoji:"🐺",colors:["#6d3028","#17151c"],description:"A quiet café owner faces a violent past when dangerous people begin to recognise him."},
+      {title:"Maharaja",year:2024,language:"Tamil",genre:"Thriller",emoji:"🎭",colors:["#39495b","#111827"],description:"A barber's unusual complaint leads to a tense mystery with unexpected turns."},
+      {title:"Amaran",year:2024,language:"Tamil",genre:"Drama",emoji:"⭐",colors:["#536d73","#17232b"],description:"An inspiring action drama about courage, duty and the people behind a soldier's journey."},
+      {title:"Kalki 2898 AD",year:2024,language:"Telugu",genre:"Sci-Fi",emoji:"🚀",colors:["#48516f","#141629"],description:"A futuristic epic that blends mythology, science fiction and a battle over humanity's future."},
+      {title:"Manjummel Boys",year:2024,language:"Malayalam",genre:"Survival",emoji:"🏞️",colors:["#32645b","#111f25"],description:"A group of friends face a terrifying test of loyalty during a trip."},
+      {title:"Jawan",year:2023,language:"Hindi",genre:"Action",emoji:"🔥",colors:["#873e34","#20131b"],description:"An action entertainer about justice, identity and a mission to challenge corruption."},
+      {title:"Good Night",year:2023,language:"Tamil",genre:"Comedy",emoji:"🌙",colors:["#4c537c","#1a1a32"],description:"A warm romantic comedy about relationships and an unexpectedly troublesome snore."}
+    ];
+
+    const grid = document.getElementById("movieGrid");
+    const searchInput = document.getElementById("searchInput");
+    const chips = document.getElementById("categoryChips");
+    const emptyState = document.getElementById("emptyState");
+    const resultCount = document.getElementById("resultCount");
+    const modal = document.getElementById("movieModal");
+    const video = document.getElementById("videoPlayer");
+    let activeCategory = "All";
+    let currentMovie = movies[0];
+
+    function renderMovies(){
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = movies.filter(movie => {
+        const matchesCategory = activeCategory === "All" || movie.language === activeCategory;
+        const searchable = `${movie.title} ${movie.language} ${movie.genre} ${movie.year}`.toLowerCase();
+        return matchesCategory && searchable.includes(query);
+      });
+      grid.innerHTML = "";
+      filtered.forEach(movie => {
+        const card = document.createElement("article");
+        card.className = "movie-card";
+        const poster = document.createElement("div");
+        poster.className = "poster";
+        poster.style.setProperty("--poster", `linear-gradient(145deg,${movie.colors[0]},${movie.colors[1]})`);
+        const art = document.createElement("div");
+        art.className = "poster-art";
+        art.textContent = movie.emoji;
+        const copy = document.createElement("div");
+        copy.className = "poster-copy";
+        const title = document.createElement("b");
+        title.textContent = movie.title;
+        const genre = document.createElement("span");
+        genre.textContent = `${movie.language} • ${movie.genre}`;
+        copy.append(title, genre);
+        poster.append(art, copy);
+        const info = document.createElement("div");
+        info.className = "movie-info";
+        const name = document.createElement("strong");
+        name.textContent = movie.title;
+        const year = document.createElement("span");
+        year.textContent = String(movie.year);
+        info.append(name, year);
+        card.append(poster, info);
+        card.addEventListener("click", () => openMovie(movie));
+        grid.append(card);
+      });
+      emptyState.hidden = filtered.length !== 0;
+      resultCount.textContent = `${filtered.length} title${filtered.length === 1 ? "" : "s"}`;
+      document.getElementById("sectionTitle").textContent = query ? "Search results" : activeCategory === "All" ? "Popular movies" : `${activeCategory} movies`;
+    }
+
+    function openMovie(movie){
+      currentMovie = movie;
+      document.getElementById("modalCategory").textContent = `${movie.language} • ${movie.genre} • ${movie.year}`;
+      document.getElementById("modalTitle").textContent = movie.title;
+      document.getElementById("modalDescription").textContent = movie.description;
+      modal.classList.add("open");
+      video.pause();
+      video.currentTime = 0;
+    }
+    function closeMovie(){
+      modal.classList.remove("open");
+      video.pause();
+    }
+
+    searchInput.addEventListener("input", renderMovies);
+    chips.addEventListener("click", event => {
+      const button = event.target.closest("button[data-category]");
+      if(!button) return;
+      activeCategory = button.dataset.category;
+      chips.querySelectorAll(".chip").forEach(chip => chip.classList.toggle("active", chip === button));
+      renderMovies();
+    });
+    document.getElementById("exploreBtn").addEventListener("click", () => document.getElementById("movies").scrollIntoView({behavior:"smooth"}));
+    document.getElementById("featuredTrailerBtn").addEventListener("click", () => openMovie(movies[0]));
+    document.getElementById("closeModal").addEventListener("click", closeMovie);
+    document.getElementById("playDemoBtn").addEventListener("click", () => { video.play().catch(() => alert("Press play in the video player to start the sample clip.")); });
+    document.getElementById("youtubeBtn").addEventListener("click", () => {
+      const query = encodeURIComponent(`${currentMovie.title} ${currentMovie.year} official trailer`);
+      window.open(`https://www.youtube.com/results?search_query=${query}`, "_blank", "noopener,noreferrer");
+    });
+    modal.addEventListener("click", event => { if(event.target === modal) closeMovie(); });
+    document.addEventListener("keydown", event => { if(event.key === "Escape") closeMovie(); });
+    renderMovies();
+  </script>
+</body>
+</html>
